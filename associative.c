@@ -12,8 +12,11 @@ assoc_t* init_assoc_array(void)
     assoc->capacity=64;
     assoc->current_size=0;
 
-    if((assoc->array=(tuple_t*)calloc(sizeof(tuple_t), assoc->capacity)) == NULL)
+    if((assoc->array=(tuple_t*)calloc(sizeof(tuple_t), assoc->capacity)) == NULL)//calloc() initializes memory by zero
+    {
+        free(assoc);
         return NULL;
+    }
 
     return assoc;
 }
@@ -56,7 +59,7 @@ unsigned long int hash_func(const char *k)
 {
 
     char tmp[128];
-    unsigned long int hash = 5381;
+    unsigned long int hash = 5381; // 5381 is a super-prime
     char s=0;
     int i=0;
 
@@ -95,7 +98,8 @@ int add_elem(assoc_t *arr, const char* key, const char* value)
 
     if(arr->array[i] && arr->array[i]->is_deleted == 0)
     {
-        // in case of collision (different keys hashed in one cell)
+        // in case of collision (different keys hashed in the same cell)
+        // To resolve a collision we use linear approach
 
         for(;i < arr->capacity; i++)
         {

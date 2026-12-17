@@ -8,9 +8,11 @@
 
 typedef struct __job
 {
-  http_request_old_t *req;
-  raw_client_data_t *raw_data;
-  http_response_old_t *response;
+  http_request_t *req;
+  http_response_t *response;
+  int socket;// client socket
+  char raw_data[INITIAL_DATA_SIZE];
+  int fd; // file descriptor to be sent
 } job;
 
 typedef job job_t;

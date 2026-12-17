@@ -1,10 +1,8 @@
-#include<string.h>
-#include"RBTree.h"
 #include"queue.h"
 
 #pragma GCC diagnostic ignored "-Wuninitialized"
 // NILL node
-node_t nullnode = { {'\0'}, NULL, Black, NULL, NULL, NULL };
+node_t nullnode = { {0}, NULL, Black, NULL, NULL, NULL };
 
 // init_node() function is initializing RB tree node with section inside. The key of the node is hostname
 node_t* init_node(const char *name, const char* rootdir, const char* index)
@@ -18,24 +16,41 @@ node_t* init_node(const char *name, const char* rootdir, const char* index)
     if(strlen(name) == 0)
         return NULL;
 
-    s=init_section(Host);
+    s=init_section(Section_Host);
 
     if((node=(node_t*)malloc(sizeof(node_t))) == NULL)
         return NULL;
 
     strncpy(node->hostname, name, 256);
     node->section=s;
-    // rootdir and index are mandatory params and will return NULL if there are no them
     if(fill_section(s, "rootdir", rootdir))
-        return NULL;
+        goto exit;
     if(fill_section(s,"index", index))
-        return NULL;
+        goto exit;
 
+    //    node->section=NULL;
     node->color=Red;    // default colour is Red
     node->left_node=NILL;
     node->right_node=NILL;
     node->parent=NILL;
-    //  node->is_end=0;
+    return node;
+exit:
+    destroy_section(s);
+    free(node);
+    return NULL;
+}
+
+node_t* init_node_s(section_t s)
+{
+    node_t* node;
+    if((node=(node_t*)malloc(sizeof(node_t))) == NULL)
+        return NULL;
+    memset(node->hostname,0,sizeof(node->hostname));
+    node->section=(section_t)s;
+    node->color=Red;    // default colour is Red
+    node->left_node=NILL;
+    node->right_node=NILL;
+    node->parent=NILL;
 
     return node;
 }
@@ -92,8 +107,6 @@ void destroy_rbtree(rb_tree_t* t)
             qe=init_q_elem(tmp->node->right_node);
             push(q, qe);
         }
-
-        destroy_q_elem(tmp);
     }
     destroy_queue(q);
     free(t);
@@ -218,6 +231,8 @@ void change_parent_ptr(rb_tree_t* rbtree, node_t* parent, node_t* old, node_t* n
 
 node_t* insert_in_rbtree(rb_tree_t *rbtree, node_t *n)
 {
+    if(rbtree == NULL || n == NULL)
+        return NULL;
     int r = 0;
     node_t *node = rbtree->root;
     node_t *parent = NILL;
@@ -231,6 +246,7 @@ node_t* insert_in_rbtree(rb_tree_t *rbtree, node_t *n)
             node = node->left_node;
         else if(r > 0)
             node = node->right_node;
+        else return NULL; // if such node already exist(duplicated)
     }
 
     n->parent = parent;
@@ -379,7 +395,6 @@ void rbtree_delete(rb_tree_t *rbtree, node_t *to_delete)
         while(smright->left_node != NILL)
             smright = smright->left_node;
 
-        // instead of swap_ul()
         orig_color=to_delete->color;
         to_delete->color=smright->color;
         smright->color=orig_color;
@@ -426,7 +441,7 @@ void rbtree_delete(rb_tree_t *rbtree, node_t *to_delete)
 
 }
 
-node_t *rbtree_search (rb_tree_t *rbtree, char* hostname)
+node_t *rbtree_search (rb_tree_t *rbtree, const char *hostname)// hostname is a key for searching for node in RB Tree
 {
     int r = 0;
     node_t *node = rbtree->root;
@@ -444,6 +459,15 @@ node_t *rbtree_search (rb_tree_t *rbtree, char* hostname)
     return NILL;
 }
 
+node_t* search_host(rb_tree_t* tree, const char* host)//host is a key for searching for node with such host
+{
+    node_t* n;
+    if((n=rbtree_search(tree, host)) == NILL)
+        return NULL;
+
+    return n;
+}
+
 void print_node(node_t* node)
 {
     if(node == NULL)
@@ -455,7 +479,7 @@ void print_node(node_t* node)
         if(node->color == Red)
             printf("\033[1;31m");
         printf("| %s |", node->hostname);
-        printf("\033[0m");
+        printf("\033[0m");// print red color in terminal
     }
     return;
 }
@@ -471,7 +495,7 @@ void printRBTree(rb_tree_t *t)
     Queue q=init_queue();
     qe=init_q_elem(t->root);
     qe->is_end=1;
-    push(q, qe);// pushing a root into queue
+    push(q, qe);// pushing the root into queue
 
     while(!pop(q, &tmp))
     {
@@ -495,7 +519,45 @@ void printRBTree(rb_tree_t *t)
         if(q->first == NULL || q->last == NULL)
             printf("\n");
     }
-    destroy_q_elem(tmp);
-
     destroy_queue(q);
 }
+
+void level_order_traverseRBTree(rb_tree_t *t, void* (*action)(node_t*, void*), void* args)
+{
+    /* this is level order traversal or breadth-first search, BFS*/
+
+    q_elem_t qe = NULL;
+    q_elem_t tmp=NULL;
+    Queue q;
+
+    q=init_queue();
+    qe=init_q_elem(t->root);
+    push(q, qe);// pushing a root into queue
+
+    while(!(pop(q, &tmp)))
+    {
+
+        if((action(tmp->node, args)) != 0)
+            break;
+
+        if(tmp->node->left_node != NILL)
+        {
+            qe=init_q_elem(tmp->node->left_node);
+            push(q, qe);
+        }
+        if(tmp->node->right_node != NILL)
+        {
+            qe=init_q_elem(tmp->node->right_node);
+            push(q, qe);
+        }
+    }
+    destroy_queue(q);
+}
+//  TODO inplement inorder traversal
+// The following function allows getting keys in asceding order
+//void in_order_traversal(rb_tree_t* t, void* (*action),(node_t*, void*), void* args)
+//{
+/* Stack required or two queues */
+
+
+//}
