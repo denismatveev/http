@@ -87,7 +87,7 @@ void run_server()
     nworkers=atoi(get_value(cfg->general->Set, general_reserved_names[2]));
     if(nworkers < 1)
     {
-        WriteLog("Number of workers must be greater 0");
+        WriteLog("Number of workers must be greater than 0");
         exit(1);
     }
     run_threads(nworkers);
