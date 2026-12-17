@@ -31,8 +31,8 @@
 #define CONTENT_TYPE_MAX_LENGTH 16
 #define HTTP_PROTOCOL_VERSION_MAX_LENGTH 9
 #define REASON_CODE_NAME_MAX_LENGTH 21
-#define HTTP_HEADER_NAME_MAX_LEN 21
-#define HTTP_HEADER_VALUE_MAX_LEN 128
+#define HTTP_HEADER_NAME_MAX_LEN 64
+#define HTTP_HEADER_VALUE_MAX_LEN 512
 #define HTTP_METHOD_MAX_LEN 8
 #define DATE_HEADER_MAX_LENGTH 64
 #define HEADER_VALUE_MAX_LENGTH 512
@@ -219,6 +219,7 @@ typedef enum http_method
     XX(16, REFERER,                       Referer)              \
     XX(17, TE,                            TE)                   \
     XX(18, USER_AGENT,                    User-Agent)           \
+    XX(19, UPGRADE_INSECURE_REQUESTS,     Upgrade-Insecure-Requests) \
 
 typedef enum request_header
 {

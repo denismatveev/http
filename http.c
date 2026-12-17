@@ -3083,6 +3083,170 @@ http_request_header_t str_to_http_request_header(const char *h)
         case 'u':
             switch (h[1])
             {
+                case 'P':
+                case 'p':
+                    switch (h[2])
+                    {
+                        case 'G':
+                        case 'g':
+                            switch (h[3])
+                            {
+                                case 'R':
+                                case 'r':
+                                    switch (h[4])
+                                    {
+                                        case 'A':
+                                        case 'a':
+                                            switch (h[5])
+                                            {
+                                                case 'D':
+                                                case 'd':
+                                                    switch (h[6])
+                                                    {
+                                                        case 'E':
+                                                        case 'e':
+                                                            switch (h[7])
+                                                            {
+                                                                case '-':
+                                                                    switch (h[8])
+                                                                    {
+                                                                        case 'I':
+                                                                        case 'i':
+                                                                            switch (h[9])
+                                                                            {
+                                                                                case 'N':
+                                                                                case 'n':
+                                                                                    switch (h[10])
+                                                                                    {
+                                                                                        case 'S':
+                                                                                        case 's':
+                                                                                            switch (h[11])
+                                                                                            {
+                                                                                                case 'E':
+                                                                                                case 'e':
+                                                                                                    switch (h[12])
+                                                                                                    {
+                                                                                                        case 'C':
+                                                                                                        case 'c':
+                                                                                                            switch (h[13])
+                                                                                                            {
+                                                                                                                case 'U':
+                                                                                                                case 'u':
+                                                                                                                    switch (h[14])
+                                                                                                                    {
+                                                                                                                        case 'R':
+                                                                                                                        case 'r':
+                                                                                                                            switch (h[15])
+                                                                                                                            {
+                                                                                                                                case 'E':
+                                                                                                                                case 'e':
+                                                                                                                                    switch (h[16])
+                                                                                                                                    {
+                                                                                                                                        case '-':
+                                                                                                                                            switch (h[17])
+                                                                                                                                            {
+                                                                                                                                                case 'R':
+                                                                                                                                                case 'r':
+                                                                                                                                                    switch (h[18])
+                                                                                                                                                    {
+                                                                                                                                                        case 'E':
+                                                                                                                                                        case 'e':
+                                                                                                                                                            switch (h[19])
+                                                                                                                                                            {
+                                                                                                                                                                case 'Q':
+                                                                                                                                                                case 'q':
+                                                                                                                                                                    switch (h[20])
+                                                                                                                                                                    {
+                                                                                                                                                                        case 'U':
+                                                                                                                                                                        case 'u':
+                                                                                                                                                                            switch (h[21])
+                                                                                                                                                                            {
+                                                                                                                                                                                case 'E':
+                                                                                                                                                                                case 'e':
+                                                                                                                                                                                    switch (h[22])
+                                                                                                                                                                                    {
+                                                                                                                                                                                        case 'S':
+                                                                                                                                                                                        case 's':
+                                                                                                                                                                                            switch (h[23])
+                                                                                                                                                                                            {
+                                                                                                                                                                                                case 'T':
+                                                                                                                                                                                                case 't':
+                                                                                                                                                                                                    switch (h[24])
+                                                                                                                                                                                                    {
+                                                                                                                                                                                                        case 'S':
+                                                                                                                                                                                                        case 's':
+                                                                                                                                                                                                            if (h[25] != '\0')
+                                                                                                                                                                                                                return INVALID_REQUEST_HEADER;
+                                                                                                                                                                                                            return REQUEST_HEADER_UPGRADE_INSECURE_REQUESTS;
+                                                                                                                                                                                                        default:
+                                                                                                                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                                                                                                                    }
+                                                                                                                                                                                                default:
+                                                                                                                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                                                                                                                            }
+                                                                                                                                                                                        default:
+                                                                                                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                                                                                                    }
+                                                                                                                                                                                default:
+                                                                                                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                                                                                                            }
+                                                                                                                                                                        default:
+                                                                                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                                                                                    }
+                                                                                                                                                                default:
+                                                                                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                                                                                            }
+                                                                                                                                                        default:
+                                                                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                                                                    }
+                                                                                                                                                default:
+                                                                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                                                                            }
+                                                                                                                                        default:
+                                                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                                                    }
+                                                                                                                                default:
+                                                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                                                            }
+                                                                                                                        default:
+                                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                                    }
+                                                                                                                default:
+                                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                                            }
+                                                                                                        default:
+                                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                                    }
+                                                                                                default:
+                                                                                                    return INVALID_REQUEST_HEADER;
+                                                                                            }
+                                                                                        default:
+                                                                                            return INVALID_REQUEST_HEADER;
+                                                                                    }
+                                                                                default:
+                                                                                    return INVALID_REQUEST_HEADER;
+                                                                            }
+                                                                        default:
+                                                                            return INVALID_REQUEST_HEADER;
+                                                                    }
+                                                                default:
+                                                                    return INVALID_REQUEST_HEADER;
+                                                            }
+                                                        default:
+                                                            return INVALID_REQUEST_HEADER;
+                                                    }
+                                                default:
+                                                    return INVALID_REQUEST_HEADER;
+                                            }
+                                        default:
+                                            return INVALID_REQUEST_HEADER;
+                                    }
+                                default:
+                                    return INVALID_REQUEST_HEADER;
+                            }
+                        default:
+                            return INVALID_REQUEST_HEADER;
+                    }
                 case 'S':
                 case 's':
                     switch (h[2])
