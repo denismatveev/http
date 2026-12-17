@@ -1,8 +1,8 @@
 #ifndef HTTP_H
 #define HTTP_H
 /* Copyright Denis Matveev denis@denismatveev.me                                                       */
-/* The main idea to fast parsing HTTP proto(find the most efficient solution)                          */
-/* is to use finite state machine as switch-case construction                                          */
+/* The main idea is to find the most efficient solution for parsing HTTP protocol                      */
+/* It uses finite state machine as switch-case construction                                            */
 /* This idea is not implemented totally in the file, only partially                                    */
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,7 +37,7 @@
 #define DATE_HEADER_MAX_LENGTH 64
 #define HEADER_VALUE_MAX_LENGTH 512
 #define STATUS_LINE_MAX_LENGTH (REASON_CODE_NAME_MAX_LENGTH + HTTP_PROTOCOL_VERSION_MAX_LENGTH + 3)
-#define MAX_MSG_BODY_SIZE 1024*1024 // default is 1Mb
+#define MAX_MSG_BODY_SIZE (1024*1024) // default is 1Mb
 #define SET_MSG_BODY 0x0001
 #define NO_MSG_BODY 0x0000
 #define MSG_BODY_FILE 0x0002
@@ -68,7 +68,7 @@ typedef enum http_protocol_version
     XX(413,  ENTITY_TOO_LARGE, 413 Entity Too Large)     \
     XX(500,  INTERNAL_ERROR,   500 Internal Error)       \
     XX(501,  NOT_IMPLEMENTED,  501 Not Implemented  )    \
-    XX(403,  FORBIDDEN,        400 Forbidden)            \
+    XX(403,  FORBIDDEN,        403 Forbidden)            \
 
 
 typedef enum reason_code
@@ -207,7 +207,7 @@ typedef enum http_method
     XX(4, AUTHORIZATION,                  Authorization)        \
     XX(5, EXPECT,                         Expect)               \
     XX(6, FROM,                           From)                 \
-    XX(7, HOST,                           Host:)                 \
+    XX(7, HOST,                           Host)                 \
     XX(8, IF_MATCH,                       If-Match)              \
     XX(9, IF_MODIFIED_SINCE,              If-Modified-Since)    \
     XX(10, IF_NONE_MATCH,                 If-None-Match)        \
@@ -241,8 +241,7 @@ typedef struct __http_request
     http_request_line_t req_line;
     http_headers_list_t* headers;
     unsigned char parsing_result;
-    char* message_body[MAX_MSG_BODY_SIZE];//TODO find out in https://tools.ietf.org/html/rfc2616 size of message_body. message_body should not always be sent in request if that request does not imply this
-    //(GET should not be sent message_body)
+    char message_body[MAX_MSG_BODY_SIZE];
 } http_request_t;
 
 
@@ -354,7 +353,7 @@ int file_MIME_type_to_str(char* content_type, const char* filename, unsigned cha
 // output char*, buffer must be at least STATUS_LINE_MAX_LENGTH length
 int status_line_to_str(char*, http_protocol_version_t, http_reason_code_t, unsigned char str_len);
 
-int http_ptorocol_code_to_str(char *str, http_protocol_version_t rt, unsigned char str_len);
+int http_protocol_code_to_str(char *str, http_protocol_version_t rt, unsigned char str_len);
 int reason_code_to_str(char *, http_reason_code_t, unsigned char len);
 int http_method_to_str(http_method_t h, char* str, unsigned char str_len);
 
@@ -370,7 +369,11 @@ int add_file_as_message_body(http_response_t * response, const int fd, const cha
 int read_message_body_from_socket(http_response_t * response, const int socket, char flags);
 int add_error_message(http_response_t* response, char* error, char flags);
 int create_error_message(http_response_t* response, int error, char flags);
-int find_header_by_name(http_header_node_t*hn, const http_request_t *hr, char * header);
+// finds a header in http_request_t by name
+// returns pointer to the found header node or NULL if not found/invalid args
+http_header_node_t* find_header_by_name(http_header_node_t** hnl, const http_request_t *hr, const char * header);
 void print_request(http_request_t* r);
-http_header_node_t* find_header_by_type(http_header_node_t** hn, const http_request_t* hr, int header_type, int header);
+// finds a header in http_request_t by header type
+// returns pointer to the found header node or NULL if not found
+http_header_node_t* find_header_by_type(http_header_node_t** hnl, const http_request_t* hr, int header_type, int header);
 #endif /*_HTTP_H*/

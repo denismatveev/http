@@ -243,7 +243,7 @@ void* process_jobs(void* args)
                 http_header_node_t* node;
                 char header_name[HTTP_HEADER_NAME_MAX_LEN], header_value[HTTP_HEADER_VALUE_MAX_LEN];
                 http_method_to_str(job->req->req_line.method, method, 16);
-                http_ptorocol_code_to_str(proto, job->req->req_line.http_version,HTTP_PROTOCOL_VERSION_MAX_LENGTH);
+                http_protocol_code_to_str(proto, job->req->req_line.http_version,HTTP_PROTOCOL_VERSION_MAX_LENGTH);
                 WriteLog("Request Line: %s %s %s", method, job->req->req_line.request_URI, proto);
                 WriteLog("Headers:");
 
