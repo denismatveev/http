@@ -23,7 +23,7 @@ void WriteLog(const char *format, ...)
 {
     va_list args;
     va_start(args, format);
-    vsyslog(LOG_LOCAL0, format, args);
+    vsyslog(LOG_LOCAL0 | LOG_INFO, format, args);
     va_end(args);
 
     return;
@@ -31,7 +31,7 @@ void WriteLog(const char *format, ...)
 void WriteLogPError(const char * strerr)
 {
     int err=errno;
-    syslog(LOG_LOCAL0, "%s%s%s\n", strerr, ": ", strerror(err));
+    syslog(LOG_LOCAL0 | LOG_ERR, "%s%s%s\n", strerr, ": ", strerror(err));
 
     return;
 }
