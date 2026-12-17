@@ -6,11 +6,11 @@ Features:
 * Multithreaded
 * My own dynamic queues implementation
 * To improve performance it is implemented with using sendfile(), epoll() syscalls
-* My own HTTP protocol parsing implementation
+* My own HTTP protocol parsing implementation(jump table)
 * Supports jpg, png, pdf, mpeg, html MIMEs. Easy to add new types
 * Serves only static files
-* For storing config and searching virtual hosts RBTree is used(just for fun, it is not optimal in this case)
-* Hash tables and associative arrays are used inside virtaul hosts sections (this is also was just for fun and for trying to implement these data structures)
+* For storing config and searching virtual hosts RBTree is used (just for fun, it is not optimal in this case)
+* Hash tables and associative arrays are used inside virtual hosts sections (this also was just for fun and for trying to implement these data structures)
 
 Run:
 ```bash
@@ -58,13 +58,9 @@ TODO:
 
 * graceful reload daemon by signal (```kill -SIGUSR1```, for example)
 * create and dedicate HTTP library
-* timeout to limit waiting a client
 * implement aliases
 * duplicated indexfile is also can be considered as additional file for searching, let's say index.html and index.php
-* replace explicit defining array of chars by Macro X and put all definitions into h file
-* to prevent copy of header name, we can store only pointer to string(first element) in enum and its length
 * return a pointer to message_body if request method allows this(i.e.POST)
-* implement inorder RBtree traversal
 * replace everywhere C-string by string_t to prevent counting length each time(it is too many times!) and spend CPU
 * Implement SSL support(https://developer.ibm.com/tutorials/l-openssl/)
 
