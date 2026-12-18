@@ -28,7 +28,7 @@
 #define INITIAL_DATA_SIZE (8+REQUEST_URI_STRING_LENGTH+9+HTTP_HEADERS_MAX_SIZE) //method+request-uri+http-version+headers
 #define HEADERS_LIMIT 64 //total number of headers(general,request, entity, response headers)
 #define SERVERNAME "Maya"
-#define CONTENT_TYPE_MAX_LENGTH 16
+#define CONTENT_TYPE_MAX_LENGTH 24
 #define HTTP_PROTOCOL_VERSION_MAX_LENGTH 9
 #define REASON_CODE_NAME_MAX_LENGTH 21
 #define HTTP_HEADER_NAME_MAX_LEN 64
@@ -85,6 +85,7 @@ XX(2, APPLICATION_PDF,      application/pdf)        \
 XX(3, IMAGE_PNG,            image/png)              \
 XX(4, VIDEO_MPEG,           video/mpeg)             \
 XX(5, TEXT_CSS,             text/css)               \
+XX(6, APPLICATION_JAVASCRIPT, application/javascript) \
 
 typedef enum content_type
 {
@@ -101,6 +102,7 @@ typedef enum content_type
     XX(3, IMAGE_PNG,            Content-Type: image/png)              \
     XX(4, VIDEO_MPEG,           Content-Type: video/mpeg)             \
     XX(5, TEXT_CSS,             Content-Type: text/css)               \
+    XX(6, APPLICATION_JAVASCRIPT, Content-Type: application/javascript) \
 
 typedef enum entity_content_type
 {

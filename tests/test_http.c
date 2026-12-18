@@ -338,7 +338,8 @@ static void test_content_type_helpers(void)
 {
     const char *mime_names[] = {
         "text/html", "image/jpg", "application/pdf",
-        "image/png", "video/mpeg", "text/css"
+        "image/png", "video/mpeg", "text/css",
+        "application/javascript"
     };
     http_entity_header_content_type_t types[] = {
         ENTITY_HEADER_CONTENT_TEXT_HTML,
@@ -346,7 +347,8 @@ static void test_content_type_helpers(void)
         ENTITY_HEADER_CONTENT_APPLICATION_PDF,
         ENTITY_HEADER_CONTENT_IMAGE_PNG,
         ENTITY_HEADER_CONTENT_VIDEO_MPEG,
-        ENTITY_HEADER_CONTENT_TEXT_CSS
+        ENTITY_HEADER_CONTENT_TEXT_CSS,
+        ENTITY_HEADER_CONTENT_APPLICATION_JAVASCRIPT
     };
     char buf[64];
     size_t i;
@@ -362,6 +364,7 @@ static void test_content_type_helpers(void)
     CHECK_INT(validation_content_type("text/html; charset=utf-8"), 0);
     CHECK_INT(validation_content_type("  application/pdf ; q=1"), 0);
     CHECK_INT(validation_content_type("text/plain"), INVALID_ENTITY_HEADER_MIME);
+    CHECK_INT(validation_content_type("application/javascript"), 0);
     CHECK_INT(validation_content_type(""), INVALID_ENTITY_HEADER_MIME);
     CHECK_INT(validation_content_type(NULL), INVALID_ENTITY_HEADER_MIME);
 
@@ -890,6 +893,8 @@ static void test_file_and_socket_helpers(void)
     CHECK_INT(get_file_MIME_type("img.png"), ENTITY_HEADER_CONTENT_IMAGE_PNG);
     CHECK_INT(get_file_MIME_type("video.mpeg"), ENTITY_HEADER_CONTENT_VIDEO_MPEG);
     CHECK_INT(get_file_MIME_type("style.css"), ENTITY_HEADER_CONTENT_TEXT_CSS);
+    CHECK_INT(get_file_MIME_type("app.js"), ENTITY_HEADER_CONTENT_APPLICATION_JAVASCRIPT);
+    CHECK_INT(get_file_MIME_type("APP.JS"), ENTITY_HEADER_CONTENT_APPLICATION_JAVASCRIPT);
     CHECK_INT(get_file_MIME_type("file.jpeg"), INVALID_ENTITY_HEADER_MIME);
     CHECK_INT(get_file_MIME_type("file.mpegx"), INVALID_ENTITY_HEADER_MIME);
     CHECK_INT(get_file_MIME_type("noext"), INVALID_ENTITY_HEADER_MIME);
@@ -897,6 +902,8 @@ static void test_file_and_socket_helpers(void)
 
     CHECK_INT(file_MIME_type_to_str(buf, "a.html", sizeof(buf)), 0);
     CHECK_STR(buf, "text/html");
+    CHECK_INT(file_MIME_type_to_str(buf, "a.js", sizeof(buf)), 0);
+    CHECK_STR(buf, "application/javascript");
     CHECK_INT(file_MIME_type_to_str(buf, "a.unknown", sizeof(buf)), -1);
     CHECK_INT(file_MIME_type_to_str(buf, "a.html", 4), -1);
     CHECK_INT(file_MIME_type_to_str(NULL, "a.html", sizeof(buf)), -1);
@@ -913,6 +920,15 @@ static void test_file_and_socket_helpers(void)
     CHECK(node != NULL);
     if (node != NULL)
         CHECK_STR(node->http_header_value, "5");
+    delete_http_response(resp);
+
+    resp = init_http_response();
+    CHECK(resp != NULL);
+    CHECK_INT(add_file_as_message_body(resp, fd, "app.js", SET_MSG_BODY), 0);
+    node = find_response_header(resp, http_entity_header, ENTITY_HEADER_CONTENT_TYPE);
+    CHECK(node != NULL);
+    if (node != NULL)
+        CHECK_STR(node->http_header_value, "application/javascript");
     delete_http_response(resp);
 
     resp = init_http_response();

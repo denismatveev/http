@@ -7,7 +7,7 @@ Features:
 * My own dynamic queues implementation
 * To improve performance it is implemented with using sendfile(), epoll() syscalls
 * My own HTTP protocol parsing implementation(jump table)
-* Supports jpg, png, pdf, mpeg, html MIMEs. Easy to add new types
+* Supports html, css, js, jpg, png, pdf, mpeg MIMEs. Easy to add new types
 * Serves only static files
 * For storing config and searching virtual hosts RBTree is used (just for fun, it is not optimal in this case)
 * Hash tables and associative arrays are used inside virtual hosts sections (this also was just for fun and for trying to implement these data structures)

@@ -34,7 +34,7 @@ static char *general_header_str[] =
     HTTP_GENERAL_HEADER(XX)
     #undef XX
 };
-static char *file_ext[] = {".html", ".jpg", ".pdf", ".png", ".mpeg", ".css", NULL};
+static char *file_ext[] = {".html", ".jpg", ".pdf", ".png", ".mpeg", ".css", ".js", NULL};
 
 static char* response_header_str[] =
 {
@@ -417,6 +417,9 @@ int content_type_to_str(char *str, http_entity_header_content_type_t ct, unsigne
         break;
     case ENTITY_HEADER_CONTENT_TEXT_CSS:
         src = content_type_str[5];
+        break;
+    case ENTITY_HEADER_CONTENT_APPLICATION_JAVASCRIPT:
+        src = content_type_str[6];
         break;
     default:
         return 1;
